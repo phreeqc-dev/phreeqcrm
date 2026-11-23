@@ -356,7 +356,7 @@ jobs:
         os: [macos-latest, ubuntu-latest, windows-latest]
         build_shared_libs: [OFF, ON]
         phreeqcrm_with_yaml_cpp: [OFF, ON]
-        python-version: [3.9]
+        python-version: [3.12]
         BUILD_TYPE: [Debug, Release]
 
     runs-on: ${{ matrix.os }}
