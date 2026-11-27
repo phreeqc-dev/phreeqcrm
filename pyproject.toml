@@ -1,7 +1,7 @@
 [build-system]
 requires = [
   "scikit-build-core",
-  "swig",
+  "swig<=4.4.1",
   "numpy",
 ]
 build-backend = "scikit_build_core.build"
@@ -35,7 +35,7 @@ build.verbose = true
 
 [dependency-groups]
 dev = [
-  "swig",
+  "swig<=4.4.1",
   "pre-commit>=4.5.1",
   "pytest>=9.0.2",
 ]
