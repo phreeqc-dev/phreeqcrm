@@ -418,8 +418,8 @@ jobs:
       if: ${{ runner.os == 'macOS' }}
       run: uv tool install swig==4.4.1
 
-    # - name: Install yaml-cpp
-    #   run: vcpkg install yaml-cpp
+    - name: Install yaml-cpp
+      run: vcpkg install yaml-cpp
 
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v6
