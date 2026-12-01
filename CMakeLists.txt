@@ -85,7 +85,7 @@ if(PHREEQCRM_WITH_YAML_CPP)
   # Fetch yaml-cpp
   FetchContent_Declare(
     yaml-cpp
-    URL https://github.com/jbeder/yaml-cpp/archive/refs/tags/0.8.0.tar.gz
+    URL https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-0.9.0.tar.gz
     OVERRIDE_FIND_PACKAGE
   )
 
@@ -124,7 +124,8 @@ if(PHREEQCRM_BUILD_PYTHON)
     message(FATAL_ERROR "Building python wrapper requires PHREEQCRM_WITH_YAML_CPP.")
   endif()
   find_package(SWIG REQUIRED)
-  ###find_package(Python 3.8 REQUIRED COMPONENTS Interpreter Development Development.Module NumPy)
+  # Note: Ubuntu may require python3-dev be installed
+  # ie 'sudo apt install python3-dev'
   find_package(Python COMPONENTS Interpreter Development.Module NumPy REQUIRED)
   # Set Python_ROOT_DIR to specify which python to use
   # ie -DPython_ROOT_DIR=C:/Python38-x64
