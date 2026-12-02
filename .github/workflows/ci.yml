@@ -356,7 +356,7 @@ jobs:
         os: [macos-latest, ubuntu-latest, windows-latest]
         build_shared_libs: [OFF, ON]
         phreeqcrm_with_yaml_cpp: [OFF, ON]
-        python-version: [3.9]
+        python-version: [3.12]
         BUILD_TYPE: [Debug, Release]
 
     runs-on: ${{ matrix.os }}
@@ -388,15 +388,15 @@ jobs:
       if: ${{ runner.os == 'Windows' }}
       uses: fortran-lang/setup-fortran@v1
       with:
-        compiler: intel-classic
-        version: '2021.10'
+        compiler: intel
+        version: '2026.1'
 
-    - name: Set CC/CXX (Windows)
-      if: runner.os == 'Windows'
-      shell: bash
-      run: |
-        echo "CC=cl" >> $GITHUB_ENV
-        echo "CXX=cl" >> $GITHUB_ENV   
+    # - name: Set CC/CXX (Windows)
+    #   if: runner.os == 'Windows'
+    #   shell: bash
+    #   run: |
+    #     echo "CC=cl" >> $GITHUB_ENV
+    #     echo "CXX=cl" >> $GITHUB_ENV   
 
     - name: Install ninja valgrind (Linux)
       if: ${{ runner.os == 'Linux' }}
@@ -404,11 +404,19 @@ jobs:
         sudo apt-get -y update
         sudo apt-get install -y ninja-build valgrind
 
-    - name: Install swig (macOS)
+    # - name: Install swig (macOS)
+    #   if: ${{ runner.os == 'macOS' }}
+    #   run: |
+    #     brew install swig
+    #     # ls -alR /usr/local/Cellar/
+
+    - name: Install uv (macOS)
       if: ${{ runner.os == 'macOS' }}
-      run: |
-        brew install swig
-        # ls -alR /usr/local/Cellar/
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+    - name: Install swig via uv (macOS)
+      if: ${{ runner.os == 'macOS' }}
+      run: uv tool install swig==4.4.1
 
     - name: Install yaml-cpp
       run: vcpkg install yaml-cpp

@@ -67,6 +67,21 @@ class TestModuleImport:
         assert callable(phreeqcrm_module.BMIPhreeqcRM.set_mpi_worker_callback)
         assert phreeqcrm_module.BMIPhreeqcRM.set_mpi_worker_callback.__doc__ is not None  # Should have a docstring
 
+    def test_rename_directive(self, phreeqcrm_module):
+        """Test that the expected classes have GetSpeciesD25SWIG methods."""
+        # This makes sure that %rename directive in the SWIG interface file worked
+        # correctly for the GetSpeciesD25 method.
+        # it fails in swig version 4.5.1 but works in 4.4.1
+
+        # Check PhreeqcRM class
+        assert hasattr(phreeqcrm_module.PhreeqcRM, 'GetSpeciesD25SWIG')
+        assert callable(phreeqcrm_module.PhreeqcRM.GetSpeciesD25SWIG)
+        assert phreeqcrm_module.PhreeqcRM.GetSpeciesD25SWIG.__doc__ is not None  # Should have a docstring
+
+        # Check BMIPhreeqcRM class
+        assert hasattr(phreeqcrm_module.BMIPhreeqcRM, 'GetSpeciesD25SWIG')
+        assert callable(phreeqcrm_module.BMIPhreeqcRM.GetSpeciesD25SWIG)
+        assert phreeqcrm_module.BMIPhreeqcRM.GetSpeciesD25SWIG.__doc__ is not None  # Should have a docstring
 
 class TestBasicCallbackRegistration:
     """Tests for callback registration."""
