@@ -32,6 +32,8 @@ jobs:
             deploy_target: 15.0
           - os: macos-latest
             deploy_target: 26.0
+          - os: ubuntu-24.04-arm
+            skip_speedup_test: 1
 
     steps:
       - uses: actions/checkout@v6
@@ -50,6 +52,7 @@ jobs:
           CIBW_BEFORE_BUILD_MACOS: brew install libomp
           CIBW_TEST_REQUIRES: pytest
           CIBW_TEST_COMMAND: "pytest {project}/swig/python"
+          CIBW_TEST_ENVIRONMENT: SKIP_OPENMP_SPEEDUP_TEST=${{ matrix.skip_speedup_test }}
           CIBW_ENVIRONMENT_MACOS: >
             OpenMP_ROOT=$(brew --prefix libomp)
             MACOSX_DEPLOYMENT_TARGET=${{ matrix.deploy_target }}

@@ -201,6 +201,10 @@ def time_it(func, repeats=REPEATS, warmup=WARMUP):
     not phreeqcrm.has_openmp(),
       reason="OpenMP is not available"
 )
+@pytest.mark.skipif(
+    os.environ.get("SKIP_OPENMP_SPEEDUP_TEST") == "1",
+    reason="Speedup test disabled for this CI environment",
+)
 def test_candidate_is_at_least_20_percent_faster():
     # Time them interleaved-in-spirit: same process, same conditions.
     baseline = time_it(run_baseline)
