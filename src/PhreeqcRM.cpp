@@ -10272,7 +10272,7 @@ PhreeqcRM::RunCellsThread(int n)
 	IRM_RESULT return_value = IRM_OK;
 
 #if defined(USE_OPENMP) && defined(swig_python_EXPORTS)
-	PyGILState_STATE gstate = PyGILState_Ensure();
+	//PyGILState_STATE gstate = PyGILState_Ensure();
 #endif
 
 	try
@@ -10577,7 +10577,7 @@ PhreeqcRM::RunCellsThread(int n)
 		return_value = IRM_FAIL;
 	}
 #if defined(USE_OPENMP) && defined(swig_python_EXPORTS)
-	PyGILState_Release(gstate);
+	//PyGILState_Release(gstate);
 #endif
 	return return_value;
 }

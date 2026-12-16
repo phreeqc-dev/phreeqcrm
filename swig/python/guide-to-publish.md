@@ -1,7 +1,7 @@
 # How to publish to PyPi
 
 1. Tag and build release on github
-Open https://github.com/usgs-coupled/phreeqcrm/releases and press 'Draft a new release'
+Open https://github.com/phreeqc-dev/phreeqcrm/releases and press 'Draft a new release'
 Press 'Choose a tag' and enter the tag name (ie v0.0.2).  Press the 'Create new tag: v0.0.2 on publish' button.
 Enter the 'Release title' (ie PyPi Test Release 0.0.2). Enter Release notes in the 'Describe this release' textbox.
 Select 'Set as a pre-release' checkbox. Press 'Publish release' button.

@@ -40,6 +40,7 @@ configure_file(test_functions.py test_functions.py COPYONLY)
 configure_file(test_get_value.py test_get_value.py COPYONLY)
 configure_file(test_init.py test_init.py COPYONLY)
 configure_file(test_irf.py test_irf.py COPYONLY)
+configure_file(test_openmp.py test_openmp.py COPYONLY)
 configure_file(test_set_value.py test_set_value.py COPYONLY)
 
 get_target_property(PhreeqcRM_SOURCES PhreeqcRM SOURCES)
