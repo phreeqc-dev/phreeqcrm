@@ -11,8 +11,8 @@ import numpy as np
 
 
 MIN_SPEEDUP = 0.20  # candidate must take <= 80% of baseline time
-REPEATS = 2         # more repeats -> less noise
-WARMUP = 1          # untimed runs to warm caches / imports / JIT
+REPEATS = 30        # more repeats -> less noise
+WARMUP = 2          # untimed runs to warm caches / imports / JIT
 
 NXYZ = 200          # number of cells in the simulation
 NSTEPS  = 200       # number of time steps in the simulation
@@ -165,6 +165,8 @@ def simple_advect(nthreads=1):
     status = phreeqc_rm.CloseFiles()
     status = phreeqc_rm.MpiWorkerBreak()
     # print("Success.")
+
+    phreeqc_rm = None  # force cleanup of PhreeqcRM instance
     return
 
 def simple_advection(c, bc_conc, ncomps, nxyz, dim):
