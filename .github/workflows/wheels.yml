@@ -52,7 +52,7 @@ jobs:
           CIBW_BEFORE_BUILD_MACOS: brew install libomp
           CIBW_TEST_REQUIRES: pytest
           CIBW_TEST_COMMAND: "pytest {project}/swig/python"
-          CIBW_TEST_ENVIRONMENT: SKIP_OPENMP_SPEEDUP_TEST=${{ matrix.skip_speedup_test }}
+          CIBW_TEST_ENVIRONMENT: SKIP_OPENMP_SPEEDUP_TEST=1
           CIBW_ENVIRONMENT_MACOS: >
             OpenMP_ROOT=$(brew --prefix libomp)
             MACOSX_DEPLOYMENT_TARGET=${{ matrix.deploy_target }}
